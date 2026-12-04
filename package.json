@@ -1,0 +1,39 @@
+{
+  "name": "sandbox-labs",
+  "version": "1.0.0",
+  "description": "Laboratorios aislados: JWT, bcrypt, Express, Drizzle/PostgreSQL y errores HTTP",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "start": "tsx index.ts"
+  },
+  "keywords": [
+    "jwt",
+    "bcrypt",
+    "express",
+    "drizzle",
+    "postgresql",
+    "learning"
+  ],
+  "author": "Luis Fernandez (codefernandz)",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
