@@ -5,8 +5,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "start": "tsx index.ts"
+    "start": "tsx index.ts",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
     "jwt",
@@ -33,6 +34,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
+    "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
