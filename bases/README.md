@@ -1,5 +1,8 @@
 # bases/ — un tema por carpeta
 
+> **Los archivos no llevan número.** El orden de lectura lo da este README, no el nombre.
+> Cada carpeta es un tema; cada archivo, un concepto.
+
 | Carpeta   | Tema                                   | Archivos | Estado |
 | --------- | -------------------------------------- | -------- | ------ |
 | `types/`  | El vocabulario del dominio             | 4        | ✅     |
@@ -18,13 +21,17 @@
 | `jwt.ts`   | `JwtPayload`: `sub`, `email`, `role`                |
 | `index.ts` | Barrel: un punto de import                          |
 
+**Orden de lectura:** `role` → `user` → `jwt` → `index`.
+
 ### ✅ `jwt/`
 
-| Archivo        | Qué demuestra                                       |
-| -------------- | --------------------------------------------------- |
-| `01-bcrypt.ts` | Salt ≠ cost · `compare` vs `===` · hash de 60 chars |
-| `02-token.ts`  | 3 partes · payload legible sin secreto · firma      |
-| `03-tamper.ts` | Cambiar el `role` → `invalid signature`             |
+| Archivo     | Qué demuestra                                       |
+| ----------- | --------------------------------------------------- |
+| `bcrypt.ts` | Salt ≠ cost · `compare` vs `===` · hash de 60 chars |
+| `token.ts`  | 3 partes · payload legible sin secreto · firma      |
+| `tamper.ts` | Cambiar el `role` → `invalid signature`             |
+
+**Orden de lectura:** `bcrypt` → `token` → `tamper`.
 
 ## Pendiente
 
