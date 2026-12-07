@@ -27,5 +27,5 @@ export const users = pgTable('users', {
   name: text('name').notNull(),
   roleId: uuid('role_id')
     .notNull()
-    .references(() => roles.id),
+    .references(() => roles.id, { onDelete: 'restrict' }),
 });
