@@ -3,12 +3,14 @@
 > **Los archivos no llevan número.** El orden de lectura lo da este README, no el nombre.
 > Cada carpeta es un tema; cada archivo, un concepto.
 
-| Carpeta   | Tema                                   | Archivos | Estado |
-| --------- | -------------------------------------- | -------- | ------ |
-| `types/`  | El vocabulario del dominio             | 4        | ✅     |
-| `jwt/`    | bcrypt · tokens · firma                | 3        | ✅     |
-| `http/`   | express · errores · validación · capas | 3        | ✅     |
-| `schema/` | tablas · FK · consultas · seed         | 0        | ⬜     |
+| Carpeta   | Tema                                         | Archivos | Estado |
+| --------- | -------------------------------------------- | -------- | ------ |
+| `types/`  | El vocabulario del dominio                   | 4        | ✅     |
+| `jwt/`    | bcrypt · tokens · firma                      | 3        | ✅     |
+| `http/`   | express · errores · validación · capas       | 3        | ✅     |
+| `schema/` | tablas · FK · migraciones · seed · consultas | 6        | ✅     |
+
+**Repaso completo: 4 de 4 temas cerrados.**
 
 ## Qué hay en cada tema cerrado
 
@@ -43,8 +45,22 @@
 
 **Orden de lectura:** `errors` → `validation` → `layers`.
 
-## Pendiente
+### ✅ `schema/`
 
-| Tema      | Qué falta                                                       |
-| --------- | --------------------------------------------------------------- |
-| `schema/` | `pgTable` · FK · `generate`/`migrate` · consultas · CRUD · seed |
+| Archivo      | Qué demuestra                                  |
+| ------------ | ---------------------------------------------- |
+| `schema.ts`  | `pgTable` · la FK · `onDelete: 'restrict'`     |
+| `db.ts`      | La conexión: pool de `pg` + cliente Drizzle    |
+| `index.ts`   | El barrel que Drizzle lee (sin él: "0 tables") |
+| `check.ts`   | El comprobador: ¿cuántas tablas hay?           |
+| `seed.ts`    | Idempotencia con `onConflictDoNothing`         |
+| `queries.ts` | `select` · `where` · `join` · `toSQL()`        |
+
+**Orden de lectura:** `schema` → `db` → `index` → `check` → `seed` → `queries`.
+
+## Migraciones
+
+```text
+0000_*.sql    las 2 tablas + FK (no action por defecto)
+0001_*.sql    cambia la FK a restrict (DROP + ADD)
+```
