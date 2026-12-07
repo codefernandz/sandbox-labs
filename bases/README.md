@@ -7,7 +7,7 @@
 | --------- | -------------------------------------- | -------- | ------ |
 | `types/`  | El vocabulario del dominio             | 4        | ✅     |
 | `jwt/`    | bcrypt · tokens · firma                | 3        | ✅     |
-| `http/`   | express · errores · validación · capas | 0        | ⬜     |
+| `http/`   | express · errores · validación · capas | 3        | ✅     |
 | `schema/` | tablas · FK · consultas · seed         | 0        | ⬜     |
 
 ## Qué hay en cada tema cerrado
@@ -33,9 +33,18 @@
 
 **Orden de lectura:** `bcrypt` → `token` → `tamper`.
 
+### ✅ `http/`
+
+| Archivo         | Qué demuestra                                                                       |
+| --------------- | ----------------------------------------------------------------------------------- |
+| `errors.ts`     | `HttpError` + handler · específico antes que genérico · el 500 no enseña el mensaje |
+| `validation.ts` | Zod · unión discriminada · `issues` por regla · `z.infer`                           |
+| `layers.ts`     | route → controller → service → repository · quién lanza y quién traduce             |
+
+**Orden de lectura:** `errors` → `validation` → `layers`.
+
 ## Pendiente
 
 | Tema      | Qué falta                                                       |
 | --------- | --------------------------------------------------------------- |
-| `http/`   | `HttpError` · `errorHandler` · Zod · capas                      |
 | `schema/` | `pgTable` · FK · `generate`/`migrate` · consultas · CRUD · seed |
